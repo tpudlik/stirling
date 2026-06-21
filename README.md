@@ -12,13 +12,12 @@ It has roughly the following parts, from bottom to top:
 
 - A **hot plate** below the cylinder (e.g. a warm cup of water).
 - A **cylinder**, wide but short.
-- A **displacer piston** inside the cylinder.  It is semi-permeable: working
-  gas flows freely past it.  Its job is to shuttle gas between the hot (bottom)
-  and cold (top) regions of the cylinder.
-- A **power piston** (sealed) at the top of the cylinder.  Pressure changes
-  in the working gas push it up and down, transmitting P–V work to the
-  flywheel.
-- A large **flywheel** at the top.  Both pistons are connected to it via crank
+- A **displacer piston** inside the cylinder. It is semi-permeable: working gas
+  flows freely past it. Its job is to shuttle gas between the hot (bottom) and
+  cold (top) regions of the cylinder.
+- A **power piston** (sealed) at the top of the cylinder. Pressure changes in
+  the working gas push it up and down, transmitting P–V work to the flywheel.
+- A large **flywheel** at the top. Both pistons are connected to it via crank
   arms that are 90° out of phase; the flywheel stores angular momentum to carry
   the engine through the phases where the gas torque is negative.
 
@@ -48,17 +47,18 @@ It has roughly the following parts, from bottom to top:
 
 ## Dynamical systems model
 
-State variables: flywheel angle $\theta$ and angular velocity $\omega = d\theta/dt$.
+State variables: flywheel angle $\theta$ and angular velocity
+$\omega = d\theta/dt$.
 
 ### Kinematics
 
-Both pistons share a common crank radius $r$ and connect to the flywheel 90°
-out of phase, with the displacer leading the power piston:
+Both pistons share a common crank radius $r$ and connect to the flywheel 90° out
+of phase, with the displacer leading the power piston:
 
 $$x_p(\theta) = r\cos\theta, \qquad x_d(\theta) = -r\sin\theta \quad \text{(displacer leads by 90°)}$$
 
-Positive $x_p$ means the piston moves outward (volume increases); positive
-$x_d$ means the displacer is near the cold (top) end of the cylinder.
+Positive $x_p$ means the piston moves outward (volume increases); positive $x_d$
+means the displacer is near the cold (top) end of the cylinder.
 
 ### Volume
 
@@ -72,18 +72,17 @@ fractional volume amplitude.
 
 ### Temperature
 
-The displacer controls how much gas is in contact with each plate. When $x_d$
-is positive (displacer near the cold end), gas fills the hot region below it;
-when $x_d$ is negative (displacer near the hot plate), gas is in the cold
-region. The fraction of gas in the hot region is
-$f_h = (1 + x_d/r)/2 = (1 - \sin\theta)/2$, giving an effective gas
-temperature
+The displacer controls how much gas is in contact with each plate. When $x_d$ is
+positive (displacer near the cold end), gas fills the hot region below it; when
+$x_d$ is negative (displacer near the hot plate), gas is in the cold region. The
+fraction of gas in the hot region is $f_h = (1 + x_d/r)/2 = (1 - \sin\theta)/2$,
+giving an effective gas temperature
 
 $$T(\theta) = T_L + \Delta T \cdot f_h = T_\text{mean} - \frac{\Delta T}{2}\sin\theta$$
 
 with $T_\text{mean} = (T_H + T_L)/2$ and $\Delta T = T_H - T_L$. This gives
-$T = T_L$ at $\theta = \pi/2$ (gas cold, displacer at hot end) and $T = T_H$
-at $\theta = 3\pi/2$ (gas hot, displacer at cold end).
+$T = T_L$ at $\theta = \pi/2$ (gas cold, displacer at hot end) and $T = T_H$ at
+$\theta = 3\pi/2$ (gas hot, displacer at cold end).
 
 ### Pressure
 
@@ -100,8 +99,8 @@ amplitude.
 
 ### Torque and equation of motion
 
-By virtual work, $\tau\,d\theta = F_\text{gas}\,dx_p$, so the net torque the
-gas exerts on the flywheel through the power piston is
+By virtual work, $\tau\,d\theta = F_\text{gas}\,dx_p$, so the net torque the gas
+exerts on the flywheel through the power piston is
 
 $$\tau_\text{gas}(\theta) = [P(\theta) - P_0] \cdot A \cdot \frac{dx_p}{d\theta} = -Ar\sin\theta \cdot [P(\theta) - P_0]$$
 
@@ -119,9 +118,9 @@ Substituting the pressure formula into the work integral:
 
 $$W = \oint \tau_\text{gas}\,d\theta = ArP_0 \int_0^{2\pi} \frac{\sin\theta\,(\varepsilon_T\sin\theta + \varepsilon_V\cos\theta)}{1 + \varepsilon_V\cos\theta}\,d\theta$$
 
-The $\varepsilon_V$ term in the numerator has the form $\sin\theta\,f(\cos\theta)$,
-which is a total derivative and integrates exactly to zero over any full period
-(for any value of $\varepsilon_V$). This leaves
+The $\varepsilon_V$ term in the numerator has the form
+$\sin\theta\,f(\cos\theta)$, which is a total derivative and integrates exactly
+to zero over any full period (for any value of $\varepsilon_V$). This leaves
 
 $$W = ArP_0\,\varepsilon_T \int_0^{2\pi} \frac{\sin^2\theta}{1 + \varepsilon_V\cos\theta}\,d\theta$$
 
@@ -153,12 +152,45 @@ gives the terminal angular velocity:
 
 $$\omega_\infty \approx \frac{ArP_0\,\varepsilon_T\,(1-\sqrt{1-\varepsilon_V^2})}{\gamma\,\varepsilon_V^2}$$
 
-which reduces to $ArP_0\Delta T/(4\gamma T_\text{mean})$ as $\varepsilon_V \to 0$.
-The flywheel must have enough rotational kinetic energy to coast through the
-phases where $\tau_\text{gas} < 0$; increasing $I$ does not change $\omega_\infty$
-but widens the basin of attraction of the limit cycle.
+which reduces to $ArP_0\Delta T/(4\gamma T_\text{mean})$ as
+$\varepsilon_V \to 0$. The flywheel must have enough rotational kinetic energy
+to coast through the phases where $\tau_\text{gas} < 0$; increasing $I$ does not
+change $\omega_\infty$ but widens the basin of attraction of the limit cycle.
 
 The model is implemented in [model.py](model.py).
+
+#### Comparison to ideal Stirling engine
+
+As discussed in BACKGROUND.md, an ideal Striling engine outputs work per cycle
+given by,
+
+$$
+W_* = \frac{m}{M} k_B \ln \frac{V_2}{V_1} (T_H - T_L)
+$$
+
+This looks quite different from the expression obtained above. But note that
+(Taylor-expanding the natural logarithms),
+
+$$
+W_* = \frac{m}{M} k_B \ln \frac{1 + \varepsilon_V}{1 - \varepsilon_V} (T_H - T_L) = 2 \frac{m}{M} k_B \varepsilon_V \Delta T + O(\varepsilon_V^3)
+$$
+
+while,
+
+$$
+W = \pi ArP_0\,\varepsilon_T = \pi A r \left(\frac{m}{M} k_B \frac{T_0}{V_0}\right)\left(\frac{\Delta T}{2 T_0}\right) = \frac{\pi}{2} \frac{m}{M} k_B \Delta T \varepsilon_V
+$$
+
+and so,
+
+$$
+W = \frac{\pi}{4} W_* +  O(\varepsilon_V^3)
+$$
+
+That is, to low order in $\varepsilon_V$, our estimate of the work is about
+$\pi/4$ of the ideal engine's work. The difference is presumably because the
+cycle does not consist of isothermal and isochoric sections, as assumed
+in the ideal model.
 
 ## Phase portraits
 

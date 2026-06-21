@@ -63,12 +63,12 @@ class Params:
     """Physical parameters of the toy LTD Beta Stirling engine.
 
     Defaults correspond roughly to a 10 cm-diameter, 2 cm-tall cylinder with
-    a 5 mm crank radius, a 30 K temperature difference (warm water vs. room
-    temperature), and a ~500 g flywheel of 5 cm radius.
+    a 5 mm crank radius, a 70 K temperature difference (warm water vs. room
+    temperature), and a ~50 g flywheel of 5 cm radius.
     """
 
     # Thermal
-    T_H: float = 330.0   # hot-plate temperature (K)
+    T_H: float = 370.0   # hot-plate temperature (K)
     T_L: float = 300.0   # cold environment temperature (K)
     P_0: float = 1e5     # mean gas pressure (Pa, ≈ atmospheric)
 
@@ -78,7 +78,7 @@ class Params:
     V_0: float = 1.57e-4 # dead volume (m³) — 10 cm × 2 cm cylinder
 
     # Mechanical
-    I: float = 5e-4      # flywheel moment of inertia (kg·m²)
+    I: float = 5e-5      # flywheel moment of inertia (kg·m²)
     gamma: float = 1.5e-2  # viscous drag coefficient (N·m·s)
 
     @property
