@@ -188,9 +188,9 @@ W = \frac{\pi}{4} W_* +  O(\varepsilon_V^3)
 $$
 
 That is, to low order in $\varepsilon_V$, our estimate of the work is about
-$\pi/4$ of the ideal engine's work. The difference is presumably because the
-cycle does not consist of isothermal and isochoric sections, as assumed
-in the ideal model.
+$\pi/4$ of the ideal engine's work. The difference is because the cycle does not
+consist of isothermal and isochoric sections, as assumed in the ideal model. See
+pv_diagram.png for a nice illustration of this.
 
 ## Phase portraits
 
