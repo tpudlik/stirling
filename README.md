@@ -1,7 +1,8 @@
 # Striling engine
 
 This is a model of a
-[Stirling engine](https://en.wikipedia.org/wiki/Stirling_engine). See
+[Stirling engine](https://en.wikipedia.org/wiki/Stirling_engine) in the
+[Beta](https://en.wikipedia.org/wiki/Stirling_engine#Beta) configuration. See
 BACKGROUND.md for further background.
 
 ## Engine description
@@ -9,38 +10,155 @@ BACKGROUND.md for further background.
 We're focused on a toy engine, similar to the one shown in stirling_engine.png.
 It has roughly the following parts, from bottom to top:
 
-- A cylinder, wide but short, heated from the bottom.
-- A piston in the cylinder, attached to a semi-permeable membrane.
-- A piston rod drives the rotational motion of a large wheel.
+- A **hot plate** below the cylinder (e.g. a warm cup of water).
+- A **cylinder**, wide but short.
+- A **displacer piston** inside the cylinder.  It is semi-permeable: working
+  gas flows freely past it.  Its job is to shuttle gas between the hot (bottom)
+  and cold (top) regions of the cylinder.
+- A **power piston** (sealed) at the top of the cylinder.  Pressure changes
+  in the working gas push it up and down, transmitting P–V work to the
+  flywheel.
+- A large **flywheel** at the top.  Both pistons are connected to it via crank
+  arms that are 90° out of phase; the flywheel stores angular momentum to carry
+  the engine through the phases where the gas torque is negative.
 
 ```
-               _______________
-              /               \
-             /    flywheel     \
-            | o   o   o   o   o |
-            |         *         |  <- crank
-             \                 /
-              \_______________/
-                      |
-                      |  <- piston rod
-                      |
-         _____________|_____________
-        |        _____|_____        |
-        |       |           |       |
-        |       |  piston   |       |  <- semi-permeable membrane
-        |       |___________|       |
-        |                           |
-        |         cylinder          |  (wide, short)
-        |___________________________|
-        |===========================|  <- heat source (hot plate)
+              _______________
+             /               \
+            /    flywheel     \
+           | o   o   o   o   o |
+           |         *         |  <- crank (both pistons connect here,
+            \                 /       90° out of phase)
+             \_______________/
+                     |
+    _________________|_______________
+   |         ________|________       |
+   |        |   power piston  |      |  <- sealed; P-V work -> flywheel
+   |        |_________________|      |
+   |                                 |
+   |         cold working space      |  <- T_cold ≈ room temperature
+   |                                 |
+   |  =============================== |  <- displacer (semi-permeable)
+   |                                 |     shuttles gas between spaces
+   |          hot working space      |  <- T_hot = T_cold + ΔT
+   |                                 |
+   |_________________________________|
+   |=================================|  <- hot plate (heat source)
 ```
 
 ## Dynamical systems model
 
-TODO 2: A dynamical-systems model as suggested in the "Practice" section of
-BACKGROUND.md. Some model of the gas + piston (would an ideal gas do?), coupled
-with the wheel, treated similarly as in the linked simple DC motor piece. We'd
-assume a constant temperature difference between the top and bottom plates.
+State variables: flywheel angle $\theta$ and angular velocity $\omega = d\theta/dt$.
+
+### Kinematics
+
+Both pistons share a common crank radius $r$ and connect to the flywheel 90°
+out of phase, with the displacer leading the power piston:
+
+$$x_p(\theta) = r\cos\theta, \qquad x_d(\theta) = -r\sin\theta \quad \text{(displacer leads by 90°)}$$
+
+Positive $x_p$ means the piston moves outward (volume increases); positive
+$x_d$ means the displacer is near the cold (top) end of the cylinder.
+
+### Volume
+
+The working gas volume is set by the power piston:
+
+$$V(\theta) = V_0 + Ar\cos\theta$$
+
+where $V_0$ is the dead volume (gas volume at $\theta = \pi/2$) and $A$ is the
+piston cross-sectional area. The ratio $\varepsilon_V = Ar/V_0$ is the
+fractional volume amplitude.
+
+### Temperature
+
+The displacer controls how much gas is in contact with each plate. When $x_d$
+is positive (displacer near the cold end), gas fills the hot region below it;
+when $x_d$ is negative (displacer near the hot plate), gas is in the cold
+region. The fraction of gas in the hot region is
+$f_h = (1 + x_d/r)/2 = (1 - \sin\theta)/2$, giving an effective gas
+temperature
+
+$$T(\theta) = T_L + \Delta T \cdot f_h = T_\text{mean} - \frac{\Delta T}{2}\sin\theta$$
+
+with $T_\text{mean} = (T_H + T_L)/2$ and $\Delta T = T_H - T_L$. This gives
+$T = T_L$ at $\theta = \pi/2$ (gas cold, displacer at hot end) and $T = T_H$
+at $\theta = 3\pi/2$ (gas hot, displacer at cold end).
+
+### Pressure
+
+Assuming ideal gas and instantaneous heat exchange (quasi-static limit):
+
+$$P(\theta)\,V(\theta) = nRT(\theta)$$
+
+Setting mean pressure $P_0 = nRT_\text{mean}/V_0$:
+
+$$P(\theta) = P_0 \cdot \frac{1 - \varepsilon_T\sin\theta}{1 + \varepsilon_V\cos\theta}$$
+
+where $\varepsilon_T = \Delta T/(2T_\text{mean})$ is the fractional temperature
+amplitude.
+
+### Torque and equation of motion
+
+By virtual work, $\tau\,d\theta = F_\text{gas}\,dx_p$, so the net torque the
+gas exerts on the flywheel through the power piston is
+
+$$\tau_\text{gas}(\theta) = [P(\theta) - P_0] \cdot A \cdot \frac{dx_p}{d\theta} = -Ar\sin\theta \cdot [P(\theta) - P_0]$$
+
+($P_\text{atm} = P_0$ balances on average; only the fluctuating part does net
+work.) The flywheel equation of motion is then
+
+$$\frac{d\theta}{dt} = \omega, \qquad I\frac{d\omega}{dt} = \tau_\text{gas}(\theta) - \gamma\omega$$
+
+where $I$ is the flywheel moment of inertia and $\gamma$ is the viscous drag
+coefficient (air resistance, bearing friction, etc.).
+
+### Net work and terminal velocity
+
+Substituting the pressure formula into the work integral:
+
+$$W = \oint \tau_\text{gas}\,d\theta = ArP_0 \int_0^{2\pi} \frac{\sin\theta\,(\varepsilon_T\sin\theta + \varepsilon_V\cos\theta)}{1 + \varepsilon_V\cos\theta}\,d\theta$$
+
+The $\varepsilon_V$ term in the numerator has the form $\sin\theta\,f(\cos\theta)$,
+which is a total derivative and integrates exactly to zero over any full period
+(for any value of $\varepsilon_V$). This leaves
+
+$$W = ArP_0\,\varepsilon_T \int_0^{2\pi} \frac{\sin^2\theta}{1 + \varepsilon_V\cos\theta}\,d\theta$$
+
+To evaluate the integral exactly, write $\sin^2\theta = 1-\cos^2\theta$ and use
+the partial-fraction identity
+
+$$\frac{\cos^2\theta}{1+a\cos\theta} = \frac{\cos\theta}{a} - \frac{1}{a^2} + \frac{1}{a^2(1+a\cos\theta)}$$
+
+together with $\int_0^{2\pi}(1+a\cos\theta)^{-1}d\theta = 2\pi/\sqrt{1-a^2}$ to
+obtain
+
+$$\int_0^{2\pi} \frac{\sin^2\theta}{1+\varepsilon_V\cos\theta}\,d\theta = \frac{2\pi\,(1-\sqrt{1-\varepsilon_V^2})}{\varepsilon_V^2}$$
+
+The closed-form result for the net work per cycle is therefore
+
+$$W = \frac{2\pi ArP_0\,\varepsilon_T\,(1 - \sqrt{1-\varepsilon_V^2})}{\varepsilon_V^2} > 0 \quad (\Delta T > 0)$$
+
+This is exact in $\varepsilon_V$ (and linear in $\varepsilon_T$, since $P - P_0$
+is linear in $\varepsilon_T$). Expanding for small $\varepsilon_V$:
+
+$$W = \pi ArP_0\,\varepsilon_T\!\left(1 + \frac{\varepsilon_V^2}{4} + O(\varepsilon_V^4)\right)$$
+
+The leading term is the familiar first-order result; the $\varepsilon_V^2/4$
+correction is already $\sim$6% at $\varepsilon_V = 0.5$, so it is not always
+negligible.
+
+Setting the mean driving torque $W/(2\pi)$ equal to the drag at steady state
+gives the terminal angular velocity:
+
+$$\omega_\infty \approx \frac{ArP_0\,\varepsilon_T\,(1-\sqrt{1-\varepsilon_V^2})}{\gamma\,\varepsilon_V^2}$$
+
+which reduces to $ArP_0\Delta T/(4\gamma T_\text{mean})$ as $\varepsilon_V \to 0$.
+The flywheel must have enough rotational kinetic energy to coast through the
+phases where $\tau_\text{gas} < 0$; increasing $I$ does not change $\omega_\infty$
+but widens the basin of attraction of the limit cycle.
+
+The model is implemented in [model.py](model.py).
 
 ## Phase portraits
 
