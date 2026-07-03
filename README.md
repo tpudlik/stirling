@@ -194,8 +194,46 @@ pv_diagram.png for a nice illustration of this.
 
 ## Phase portraits
 
-TODO 3: Write a Python script to generate phase portraits for this model,
-including identifying the attractors.
+The script [phase_portrait.py](phase_portrait.py) integrates the equations of
+motion from a variety of initial conditions and plots the resulting flow on the
+$(\theta, \omega)$ cylinder (see `phase_portrait.png`).
+
+### Fixed points
+
+The system has four fixed points on the $\omega = 0$ axis, where
+$\tau_\text{gas}(\theta) = 0$:
+
+| $\theta$ | $d\tau_\text{gas}/d\theta$ | character |
+|---|---|---|
+| $0°$ and $180°$ | positive | **saddle** (unstable) |
+| $\approx 113°$ and $\approx 293°$ | negative | **stable node / spiral** |
+
+The stable nodes are where the gas torque crosses zero from positive
+(accelerating) to negative (braking) — the angle at which the piston is just
+entering the braking phase of the cycle.
+
+### Two dynamical regimes
+
+Whether these fixed points are the final attractors depends on the flywheel
+inertia $I$:
+
+**Small $I$ (left panel, $I = 5\times 10^{-5}$ kg·m², current default):** The
+flywheel stores too little kinetic energy to coast through the braking phases of
+the cycle. The engine **stalls**: trajectories converge to one of the two stable
+fixed points at $\approx 113°$ or $\approx 293°$.
+
+**Large $I$ (right panel, $I = 5\times 10^{-2}$ kg·m²):** The flywheel carries
+the engine through the braking regions. The stable fixed points become repellers,
+and a stable **limit cycle** emerges at $\omega \approx \omega_\infty$.  Just
+above the critical inertia $I_\text{crit} \approx 5\times 10^{-3}$ kg·m², the
+$\omega$ oscillation around $\omega_\infty$ is large ($\sim 40\%$); it shrinks
+as $I$ grows.
+
+The transition at $I_\text{crit}$ is a bifurcation in which the homoclinic
+orbits of the saddle points at $0°$ and $180°$ close up to form the incipient
+limit cycle.  A toy engine therefore requires a sufficiently massive flywheel
+relative to its drag coefficient — consistent with the observation that real LTD
+Stirling engines use large, heavy flywheels.
 
 ## Simulation
 
