@@ -1,4 +1,4 @@
-# Striling engine
+# Stirling engine
 
 This is a model of a
 [Stirling engine](https://en.wikipedia.org/wiki/Stirling_engine) in the
@@ -200,17 +200,36 @@ $(\theta, \omega)$ cylinder (see `phase_portrait.png`).
 
 ### Fixed points
 
-The system has four fixed points on the $\omega = 0$ axis, where
-$\tau_\text{gas}(\theta) = 0$:
+Fixed points satisfy $\omega = 0$ and $d\omega/dt = 0$, so $\tau_\text{gas}(\theta) = 0$.
+Substituting the pressure formula:
+
+$$\tau_\text{gas}(\theta) = Ar P_0 \frac{\sin\theta\,(\varepsilon_T\sin\theta + \varepsilon_V\cos\theta)}{1 + \varepsilon_V\cos\theta} = 0$$
+
+The denominator is never zero (since $|\varepsilon_V| < 1$), leaving two families:
+
+1. $\sin\theta = 0$, giving $\theta = 0$ and $\theta = \pi$ — the **saddle points**
+   where the piston is momentarily stationary ($dV/d\theta = 0$).
+
+2. $\varepsilon_T\sin\theta + \varepsilon_V\cos\theta = 0$, i.e. $P(\theta) = P_0$
+   — the **stable fixed points** where the gas pressure returns to its mean
+   despite the piston still moving. This gives
+
+$$\tan\theta = -\frac{\varepsilon_V}{\varepsilon_T}$$
+
+whose two solutions in $(0, 2\pi)$ with $\sin\theta \neq 0$ are
+
+$$\theta^* = \pi - \arctan\!\frac{\varepsilon_V}{\varepsilon_T}, \qquad 2\pi - \arctan\!\frac{\varepsilon_V}{\varepsilon_T}$$
+
+For our parameters, $\varepsilon_V/\varepsilon_T \approx 2.39$, so
+$\theta^* \approx 113°$ and $293°$.
+
+The four fixed points and their stability:
 
 | $\theta$ | $d\tau_\text{gas}/d\theta$ | character |
 |---|---|---|
 | $0°$ and $180°$ | positive | **saddle** (unstable) |
-| $\approx 113°$ and $\approx 293°$ | negative | **stable node / spiral** |
-
-The stable nodes are where the gas torque crosses zero from positive
-(accelerating) to negative (braking) — the angle at which the piston is just
-entering the braking phase of the cycle.
+| $\pi - \arctan(\varepsilon_V/\varepsilon_T) \approx 113°$ | negative | **stable node / spiral** |
+| $2\pi - \arctan(\varepsilon_V/\varepsilon_T) \approx 293°$ | negative | **stable node / spiral** |
 
 ### Two dynamical regimes
 
@@ -223,17 +242,72 @@ the cycle. The engine **stalls**: trajectories converge to one of the two stable
 fixed points at $\approx 113°$ or $\approx 293°$.
 
 **Large $I$ (right panel, $I = 5\times 10^{-2}$ kg·m²):** The flywheel carries
-the engine through the braking regions. The stable fixed points become repellers,
-and a stable **limit cycle** emerges at $\omega \approx \omega_\infty$.  Just
-above the critical inertia $I_\text{crit} \approx 5\times 10^{-3}$ kg·m², the
-$\omega$ oscillation around $\omega_\infty$ is large ($\sim 40\%$); it shrinks
-as $I$ grows.
+the engine through the braking regions and a stable **limit cycle** is born at
+$\omega \approx \omega_\infty$ as an additional attractor.  The stable fixed
+points at $113°$ and $293°$ remain stable (the linearised eigenvalues have
+negative real parts for all $I > 0$), but their basins of attraction shrink, so
+most initial conditions converge to the limit cycle instead.  Just above
+$I_\text{crit} \approx 3.85\times 10^{-3}$ kg·m² the $\omega$-oscillation on
+the limit cycle is large ($\sim 40\%$); it shrinks as $I$ grows.
 
-The transition at $I_\text{crit}$ is a bifurcation in which the homoclinic
-orbits of the saddle points at $0°$ and $180°$ close up to form the incipient
-limit cycle.  A toy engine therefore requires a sufficiently massive flywheel
-relative to its drag coefficient — consistent with the observation that real LTD
-Stirling engines use large, heavy flywheels.
+### Critical inertia
+
+The transition between the two regimes occurs at the value $I_\text{crit}$ for
+which the limit cycle is born.  This is a **heteroclinic bifurcation**: at
+$I = I_\text{crit}$, the unstable manifold of the saddle at $\theta = 0$
+connects exactly to the saddle at $\theta = \pi$ through the upper half-plane
+($\omega > 0$), tracing a critical orbit with $\omega(0) = \omega(\pi) = 0$.
+
+**Exact implicit condition.** Multiply the equation of motion by $\omega$ and
+rewrite it as an energy equation:
+
+$$I\frac{d(\omega^2/2)}{d\theta} = \tau_\text{gas}(\theta) - \gamma\omega$$
+
+Integrate along the critical orbit from $\theta = 0$ to $\theta = \pi$:
+
+$$\underbrace{\tfrac{I}{2}\!\left[\omega(\pi)^2 - \omega(0)^2\right]}_{= \;0}
+= \underbrace{\int_0^\pi \tau_\text{gas}\,d\theta}_{\Phi(\pi)}
+\;-\; \gamma\int_0^\pi \omega^*\,d\theta$$
+
+With both endpoints at $\omega = 0$, this gives
+
+$$\gamma\int_0^\pi \omega^*(\theta)\,d\theta = \Phi(\pi)
+\equiv \int_0^\pi \tau_\text{gas}(\theta)\,d\theta$$
+
+The right-hand side, $\Phi(\pi)$, is the net gas work over the first
+half-cycle; the left-hand side is the energy dissipated by drag.  Because
+$\omega^*$ depends on $I$, this is an implicit condition for $I_\text{crit}$.
+
+**Exact $\gamma^2$ scaling.** Rescale $\omega = (\tau_0/\gamma)\hat\omega$ where
+$\tau_0$ is any fixed torque scale derived from the gas cycle (e.g. the torque
+amplitude $ArP_0\varepsilon_T$).  The equation of motion becomes
+
+$$\underbrace{\frac{I\tau_0}{\gamma^2}}_{\Lambda}\;\hat\omega\,\frac{d\hat\omega}{d\theta}
+= \hat\tau(\theta) - \hat\omega, \qquad \hat\tau = \tau_\text{gas}/\tau_0$$
+
+The dimensionless ratio $\Lambda \equiv I\tau_0/\gamma^2$ is the only parameter.
+The heteroclinic orbit condition ($\hat\omega = 0$ at both endpoints) determines
+a critical value $\Lambda_*$ that depends only on the *shape* of the normalized
+torque profile $\hat\tau(\theta)$, which is fixed by the gas cycle and
+independent of $\gamma$.  Therefore $I_\text{crit} = \Lambda_* \gamma^2/\tau_0$,
+and
+
+$$\boxed{I_\text{crit} \propto \gamma^2}$$
+
+exactly — confirmed numerically across a factor-of-six range in $\gamma$, with
+$I_\text{crit}/\gamma^2 \approx 17.1\;\text{J}^{-1}$ constant to four
+significant figures.
+
+**Numerical value.** The constant $\Lambda_*$ has no closed-form expression for
+our torque profile; it is found by solving the boundary-value problem
+$\omega(0) = \omega(\pi) = 0$ numerically (shooting method):
+
+$$I_\text{crit} \approx 3.85\times 10^{-3}\;\text{kg·m}^2$$
+
+For a solid-disk flywheel of radius 5 cm this corresponds to a mass of $\approx
+3$ kg — far heavier than the typical ~50 g toy flywheel.  A real engine
+therefore requires a sufficiently massive flywheel relative to its drag
+coefficient, consistent with the large, heavy flywheels used in practice.
 
 ## Simulation
 

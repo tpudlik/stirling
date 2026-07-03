@@ -5,7 +5,7 @@ The state space is the cylinder S1 x R (flywheel angle theta, angular velocity
 omega).  Two qualitatively different behaviours arise depending on flywheel
 inertia I:
 
-  Small I (< I_crit ~5e-3 kg*m^2): engine stalls.  The stable attractors are
+  Small I (< I_crit ~3.85e-3 kg*m^2): engine stalls.  The stable attractors are
     two fixed points on the omega=0 axis, at the angles where tau_gas first
     crosses zero from positive to negative (~113 deg and ~293 deg).
 
