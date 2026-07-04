@@ -133,7 +133,7 @@ $$x_p(\theta) = r\cos\theta, \qquad x_d(\theta) = -r\sin\theta \quad \text{(disp
 Positive $x_p$ means the piston moves outward (volume increases); positive $x_d$
 means the displacer is near the cold (top) end of the cylinder.
 
-#### Volume ($\varepsilon_V$)
+#### <a id="varepsilon_V"></a> Volume ($\varepsilon_V$)
 
 The working gas volume is set by the power piston:
 
@@ -141,8 +141,9 @@ $$V(\theta) = V_0 + Ar\cos\theta$$
 
 where $V_0$ is the dead volume (gas volume at $\theta = \pi/2$) and $A$ is the
 piston cross-sectional area. The dimensionless ratio $\varepsilon_V = Ar/V_0$ is
-the fractional volume amplitude. As we'll see below, this is an important
-parameter of the model.
+the fractional volume amplitude. Note that in the toy Stirling engine, this is a
+small parameter: the piston has a much smaller radius than the main gas chamber.
+As we'll see below, this is an important parameter of the model.
 
 #### Temperature ($\varepsilon_T$)
 
@@ -197,7 +198,7 @@ A couple observations about this equation:
 2.  The $-\gamma\omega$ drag term is pretty poorly motivated. Let's keep this in
     mind, but go with it for now.
 
-### Net work and terminal velocity
+### Net work
 
 With the equation of motion in hand, we can do some interesting computations.
 For example, we can figure out the net work per cycle (the same quantity
@@ -228,13 +229,55 @@ The closed-form result for the net work per cycle is therefore
 $$W = \frac{2\pi ArP_0\,\varepsilon_T\,(1 - \sqrt{1-\varepsilon_V^2})}{\varepsilon_V^2} > 0 \quad (\Delta T > 0)$$
 
 This is exact in $\varepsilon_V$ (and linear in $\varepsilon_T$, since $P - P_0$
-is linear in $\varepsilon_T$). Expanding for small $\varepsilon_V$:
+is linear in $\varepsilon_T$).
+
+#### Comparison to the thermodynamic model
+
+At first glance, this looks very different from the expression for net work per
+cycle from the standard thermodynamic model, which is given by,
+
+$$
+W_* = \frac{m}{M} k_B \ln \frac{V_2}{V_1} (T_H - T_L)
+$$
+
+What is going on?
+
+Note that (Taylor-expanding the natural logarithms),
+
+$$
+W_* = \frac{m}{M} k_B \ln \frac{1 + \varepsilon_V}{1 - \varepsilon_V} (T_H - T_L) = 2 \frac{m}{M} k_B \varepsilon_V \Delta T + O(\varepsilon_V^3)
+$$
+
+while expanding for small $\varepsilon_V$
+([fractional volume amplitude](#varepsilon_v)),
 
 $$W = \pi ArP_0\,\varepsilon_T\!\left(1 + \frac{\varepsilon_V^2}{4} + O(\varepsilon_V^4)\right)$$
 
-The leading term is the familiar first-order result; the $\varepsilon_V^2/4$
-correction is already $\sim$6% at $\varepsilon_V = 0.5$, so it is not always
-negligible.
+Dropping terms higher-order in $\varepsilon_V$,
+
+$$
+W = \pi ArP_0\,\varepsilon_T = \pi A r \left(\frac{m}{M} k_B \frac{T_0}{V_0}\right)\left(\frac{\Delta T}{2 T_0}\right) = \frac{\pi}{2} \frac{m}{M} k_B \Delta T \varepsilon_V
+$$
+
+and so,
+
+$$
+W = \frac{\pi}{4} W_* +  O(\varepsilon_V^3)
+$$
+
+That is, to low order in $\varepsilon_V$, our estimate of the work is exactly
+$\pi/4$ of the thermodynamic model's estimate.
+
+The difference arises because the cycle does not consist of isothermal and
+isochoric sections, as assumed in the simple thermodynamic model. Instead, we're
+now moving on a smooth closed trajectory in PV space.
+
+<figure>
+    <a href="{{ site.url }}/images/pv_diagram.png"><img src="{{ site.url }}/images/pv_diagram.png"/></a>
+    <figcaption>The PV diagram of the Stirling engine.</figcaption>
+</figure>
+
+### Terminal angular velocity
 
 Setting the mean driving torque $W/(2\pi)$ equal to the drag at steady state
 gives the terminal angular velocity:
@@ -248,44 +291,24 @@ change $\omega_\infty$ but widens the basin of attraction of the limit cycle.
 
 The model is implemented in [model.py](model.py).
 
-#### Comparison to ideal Stirling engine
-
-As discussed in BACKGROUND.md, an ideal Striling engine outputs work per cycle
-given by,
-
-$$
-W_* = \frac{m}{M} k_B \ln \frac{V_2}{V_1} (T_H - T_L)
-$$
-
-This looks quite different from the expression obtained above. But note that
-(Taylor-expanding the natural logarithms),
-
-$$
-W_* = \frac{m}{M} k_B \ln \frac{1 + \varepsilon_V}{1 - \varepsilon_V} (T_H - T_L) = 2 \frac{m}{M} k_B \varepsilon_V \Delta T + O(\varepsilon_V^3)
-$$
-
-while,
-
-$$
-W = \pi ArP_0\,\varepsilon_T = \pi A r \left(\frac{m}{M} k_B \frac{T_0}{V_0}\right)\left(\frac{\Delta T}{2 T_0}\right) = \frac{\pi}{2} \frac{m}{M} k_B \Delta T \varepsilon_V
-$$
-
-and so,
-
-$$
-W = \frac{\pi}{4} W_* +  O(\varepsilon_V^3)
-$$
-
-That is, to low order in $\varepsilon_V$, our estimate of the work is about
-$\pi/4$ of the ideal engine's work. The difference is because the cycle does not
-consist of isothermal and isochoric sections, as assumed in the ideal model. See
-pv_diagram.png for a nice illustration of this.
-
 ## Phase portraits
 
-The script [phase_portrait.py](phase_portrait.py) integrates the equations of
-motion from a variety of initial conditions and plots the resulting flow on the
-$(\theta, \omega)$ cylinder (see `phase_portrait.png`).
+To understand the dynamics of this system, let's examine its
+[phase portraits](http://en.wikipedia.org/wiki/Phase_space): trajectories on the
+$(\theta, \omega)$ cylinder.
+
+The system always has four fixed points, but the dynamics around them goes
+through a bifurcation as the moment of inertia increases past a critical value,
+$I_\text{crit}$.
+
+<figure>
+    <a href="{{ site.url }}/images/stirling_phase_portrait.png"><img src="{{ site.url }}/images/stirling_phase_portrait.png"/></a>
+    <figcaption>
+      Phase portraits of the Stirling engine model, below and above the
+      bifurcation. The colored lines are example trajectories, starting from
+      different initial conditions (small disks of matching color).
+    </figcaption>
+</figure>
 
 ### Fixed points
 
@@ -310,35 +333,24 @@ whose two solutions in $(0, 2\pi)$ with $\sin\theta \neq 0$ are
 
 $$\theta^* = \pi - \arctan\!\frac{\varepsilon_V}{\varepsilon_T}, \qquad 2\pi - \arctan\!\frac{\varepsilon_V}{\varepsilon_T}$$
 
-For our parameters, $\varepsilon_V/\varepsilon_T \approx 2.39$, so
-$\theta^* \approx 113°$ and $293°$.
-
-The four fixed points and their stability:
-
-| $\theta$                                                   | $d\tau_\text{gas}/d\theta$ | character                |
-| ---------------------------------------------------------- | -------------------------- | ------------------------ |
-| $0°$ and $180°$                                            | positive                   | **saddle** (unstable)    |
-| $\pi - \arctan(\varepsilon_V/\varepsilon_T) \approx 113°$  | negative                   | **stable node / spiral** |
-| $2\pi - \arctan(\varepsilon_V/\varepsilon_T) \approx 293°$ | negative                   | **stable node / spiral** |
-
 ### Two dynamical regimes
 
 Whether these fixed points are the final attractors depends on the flywheel
 inertia $I$:
 
-**Small $I$ (left panel, $I = 5\times 10^{-5}$ kg·m², current default):** The
-flywheel stores too little kinetic energy to coast through the braking phases of
-the cycle. The engine **stalls**: trajectories converge to one of the two stable
-fixed points at $\approx 113°$ or $\approx 293°$.
+**Small $I$ (left panel, $I < I_\text{crit}$>):** The flywheel stores too little
+kinetic energy to coast through the braking phases of the cycle. The engine
+**stalls**: trajectories converge to one of the two stable fixed points at
+$\tan\theta = -\frac{\varepsilon_V}{\varepsilon_T}$.
 
-**Large $I$ (right panel, $I = 5\times 10^{-2}$ kg·m²):** The flywheel carries
-the engine through the braking regions and a stable **limit cycle** is born at
+**Large $I$ (right panel, $I > I_\text{crit}$):** The flywheel carries the
+engine through the braking regions and a stable **limit cycle** is born at
 $\omega \approx \omega_\infty$ as an additional attractor. The stable fixed
-points at $113°$ and $293°$ remain stable (the linearised eigenvalues have
-negative real parts for all $I > 0$), but their basins of attraction shrink, so
-most initial conditions converge to the limit cycle instead. Just above
-$I_\text{crit} \approx 3.85\times 10^{-3}$ kg·m² the $\omega$-oscillation on the
-limit cycle is large ($\sim 40\%$); it shrinks as $I$ grows.
+points remain stable (the linearised eigenvalues have negative real parts for
+all $I > 0$), but their basins of attraction shrink, so most initial conditions
+converge to the limit cycle instead. Just above $I_\text{crit}$ the
+$\omega$-oscillation on the limit cycle is large ($\sim 40\%$); it shrinks as
+$I$ grows.
 
 ### Critical inertia
 

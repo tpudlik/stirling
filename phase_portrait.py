@@ -152,14 +152,14 @@ def main() -> None:
     fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(13, 5))
 
     draw_panel(ax_l, p_small,
-               title=f'Small flywheel  ($I = {p_small.I:.0e}$ kg·m²): engine stalls',
+               title='Small flywheel  ($I < I_{crit}$): engine stalls',
                om_range=(-70.0, 70.0),
                ics=ics_small,
                t_end=0.15,
                show_lc=False)
 
     draw_panel(ax_r, p_large,
-               title=f'Heavy flywheel  ($I = {p_large.I:.0e}$ kg·m²): engine runs',
+               title='Heavy flywheel  ($I > I_{crit}$): engine runs',
                om_range=(-20.0, 20.0),
                ics=ics_large,
                t_end=10 * T,

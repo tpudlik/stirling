@@ -76,19 +76,19 @@ def main() -> None:
 
     # ideal Stirling cycle
     ax.plot(V_ideal, P_ideal, color='#c33', lw=1.6, ls='--',
-            label='Ideal Stirling cycle')
+            label='Simple thermodynamic model')
     for frac in [0.08, 0.35, 0.60, 0.85]:
         arrow_at(ax, V_ideal, P_ideal, frac, '#c33')
 
     # sinusoidal model cycle
     ax.plot(V_mod, P_mod, color='#33c', lw=2.0,
-            label='Sinusoidal model')
+            label='Dynamical systems model')
     for frac in [0.10, 0.35, 0.60, 0.85]:
         arrow_at(ax, V_mod, P_mod, frac, '#33c')
 
     ax.set_xlabel('Volume (cm³)')
     ax.set_ylabel('Pressure (kPa)')
-    ax.set_title('P–V diagram: sinusoidal model vs. ideal Stirling cycle')
+    ax.set_title('P–V diagram: dynamical system vs simple thermodynamic model')
     ax.legend(loc='upper right')
     plt.tight_layout()
     plt.savefig('pv_diagram.png', dpi=150, bbox_inches='tight')
