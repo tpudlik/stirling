@@ -11,9 +11,8 @@ in the toy, and discussed here, is called the
 Here's a neat gif from Wikipedia (credit to
 [YK Times](https://en.wikipedia.org/wiki/User:YK_Times)) showing it in
 operation:
-https://upload.wikimedia.org/wikipedia/commons/4/4e/Stirling_Animation.gif
 
-<!-- TODO: Replace with img link -->
+![Beta Stirling engine](https://upload.wikimedia.org/wikipedia/commons/4/4e/Stirling_Animation.gif)
 
 But how does it work?
 
@@ -32,6 +31,9 @@ the following parts, from bottom to top:
 - A large **flywheel** at the top. Both pistons are connected to it via crank
   arms that are 90° out of phase; the flywheel stores angular momentum to carry
   the engine through the phases where the gas torque is negative.
+
+Note that in the actual toy engine (but not in the gif above), the power piston
+has a much smaller radius than the displacer piston.
 
 ```
               _______________
@@ -68,7 +70,7 @@ piston.
 The standard, simple quantitative model of this is a
 [four-stage cycle](https://en.wikipedia.org/wiki/Stirling_engine#Theory)
 (isothermal compression, isovolumetric heating, isothermal expansion,
-isovolumetric cooling; see the diagram at the link!). This leads to the
+isovolumetric cooling; see the diagram below). This leads to the
 following estimate for the amount of work done by the engine per cycle:
 
 $$
@@ -113,7 +115,7 @@ To get a grip on these aspects, let's try to model the Stirling engine using
 tools from
 [dynamical systems theory](https://en.wikipedia.org/wiki/Dynamical_system),
 similarly to
-[this treatment of a simple DC motor](https://physics.stackexchange.com/a/180935).
+[how I once thought about a simple DC motor](https://physics.stackexchange.com/a/180935).
 
 I've wanted to take a stab at this for many years, but could never quite muster
 the energy to do so. It turns out Claude is a really delightful partner for
@@ -288,8 +290,6 @@ which reduces to $ArP_0\Delta T/(4\gamma T_\text{mean})$ as
 $\varepsilon_V \to 0$. The flywheel must have enough rotational kinetic energy
 to coast through the phases where $\tau_\text{gas} < 0$; increasing $I$ does not
 change $\omega_\infty$ but widens the basin of attraction of the limit cycle.
-
-The model is implemented in [model.py](model.py).
 
 ## Phase portraits
 
