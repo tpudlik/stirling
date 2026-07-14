@@ -402,23 +402,6 @@ and
 
 $$\boxed{I_\text{crit} \propto \gamma^2}$$
 
-exactly — confirmed numerically across a factor-of-six range in $\gamma$, with
-$I_\text{crit}/\gamma^2 \approx 17.1\;\text{J}^{-1}$ constant to four
-significant figures.
+For our toy engine, 
 
-**Numerical value.** The constant $\Lambda_*$ has no closed-form expression for
-our torque profile; it is found by solving the boundary-value problem
-$\omega(0) = \omega(\pi) = 0$ numerically (shooting method):
-
-$$I_\text{crit} \approx 3.85\times 10^{-3}\;\text{kg·m}^2$$
-
-For a solid-disk flywheel of radius 5 cm this corresponds to a mass of
-$\approx
-3$ kg — far heavier than the typical ~50 g toy flywheel. A real engine
-therefore requires a sufficiently massive flywheel relative to its drag
-coefficient, consistent with the large, heavy flywheels used in practice.
-
-## Simulation
-
-TODO 4: Use HTML5 (plus JS if necessary) to create a simulation of this
-dynamical system, together with a visualization of the motion of the engine.
+$$I_\text{crit} \approx 1.2 \times 10^{-5}\,\text{kg}\cdot \text{m}^2$$

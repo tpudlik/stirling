@@ -52,7 +52,7 @@ def main() -> None:
     P_ideal = P_ideal_si * 1e-3  # kPa
 
     # ── reference isotherms ────────────────────────────────────────────────
-    V_ref = np.linspace((p.V_0 - p.V_sw) * 0.88, (p.V_0 + p.V_sw) * 1.12, 300)
+    V_ref = np.linspace((p.V_0 - 2*p.V_sw), (p.V_0 + 2*p.V_sw), 300)
     P_TH = nR * p.T_H / V_ref * 1e-3   # kPa
     P_TL = nR * p.T_L / V_ref * 1e-3
     V_ref_cm3 = V_ref * 1e6

@@ -128,8 +128,8 @@ def main() -> None:
     w_inf = steady_state_omega(base)
     T = 2 * np.pi / w_inf
 
-    p_small = Params(I=5e-5)   # current default — engine stalls
-    p_large = Params(I=5e-2)   # heavy flywheel  — engine runs
+    p_small = Params(I=5e-6)   # engine stalls
+    p_large = Params(I=5e-5)   # engine runs
 
     ics_small = [
         (0.2,             1.0),

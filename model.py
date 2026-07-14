@@ -73,13 +73,13 @@ class Params:
     P_0: float = 1e5     # mean gas pressure (Pa, ≈ atmospheric)
 
     # Geometry
-    A: float = 7.85e-3   # piston cross-sectional area (m²) — 10 cm diameter
+    A: float = 7.85e-5   # piston cross-sectional area (m²) — 1 cm diameter
     r: float = 5e-3      # crank radius / piston half-stroke (m)
     V_0: float = 1.57e-4 # dead volume (m³) — 10 cm × 2 cm cylinder
 
     # Mechanical
     I: float = 5e-5      # flywheel moment of inertia (kg·m²)
-    gamma: float = 1.5e-2  # viscous drag coefficient (N·m·s)
+    gamma: float = 1.5e-4  # viscous drag coefficient (N·m·s)
 
     @property
     def T_mean(self) -> float:
