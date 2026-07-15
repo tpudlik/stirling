@@ -1,10 +1,11 @@
 # Stirling engine as a dynamical system
 
-This repo contains some explorations of a dynamical systems model of a Stirling engine.
+This repo contains some explorations of a dynamical systems model of a Stirling
+engine. See https://www.tpudlik.com/projects/engine/ for more information.
 
-* engine.md: A report on this work.
-* model.py: The Python model.
-* pv_diagram.py: The PV diagram of the model.
-* phase_portrait.py: The phase portrait of the model.
+- model.py: The Python model.
+- pv_diagram.py: Plots the PV diagram.
+- phase_portrait.py: Plots the phase portrait.
+- engine.md: Draft of the report linked to above.
 
 The Python is managed using uv.
